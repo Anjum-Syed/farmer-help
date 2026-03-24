@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mitra - Farming Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="view active">
+        <div class="login-container">
+            <div class="login-text">
+                <h1>kisan mitra. 💚</h1>
+                <p>A special online portal for farmers. Trade with anyone, anywhere! Welcome! 🙏</p>
+            </div>
+            <div class="login-card">
+                <div class="login-form">
+                    <i data-lucide="sprout" class="icon-large text-green"></i>
+                    <div class="input-group">
+                        <input type="email" placeholder="Email" required title="Please enter a valid email address">
+                        <input type="tel" placeholder="Phone Number" pattern="[0-9]{10}" maxlength="10" required title="Please enter a valid 10-digit phone number">
+                        <input type="password" placeholder="Password" minlength="6" required title="Password must be at least 6 characters long">
+                    </div>
+                    <button class="btn-neumorphic" onclick="showMain()">Log In 🚀</button>
+                </div>
+                <div class="login-graphic">
+                    <div class="role-toggle">
+                        <span class="active">Buyer</span>
+                        <span class="inactive border">Seller</span>
+                    </div>
+                    <div class="sphere">
+                        <h2>kisan<br>mitra.</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL -->
+    <div id="main-page" class="view">
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="menu-btn"><i data-lucide="menu"></i></button>
+                <div class="logo">
+                    <div class="logo-icon"><i data-lucide="sprout"></i></div>
+                    <h2>kisan mitra.</h2>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#marketplace">Market</a>
+                <a href="#suggestions">Smart Suggestions</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+            <div class="cart-icon" onclick="showCart()">
+                <i data-lucide="shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Hero -->
+            <section id="home" class="hero">
+                <div class="hero-content">
+                    <h1>Grow Your Farm 🌱<br>and <span>Sell Fast 💸</span></h1>
+                    <p>Your modern farming companion. Get smart suggestions and sell easily in the market. <br><br><strong>🎉 Guess what...</strong> You are doing an amazing job! Keep smiling! 😊</p>
+                    <a href="#marketplace" class="btn-primary">Explore Market 🛍️</a>
+                </div>
+                <div class="hero-image">
+                    <div class="image-wrapper">
+                        <img id="hero-farm-img" src="https://images.stockcake.com/public/e/6/e/e6e4865c-08b7-4633-b428-f5658462485e_large/farmers-tending-crops-stockcake.jpg
+                        " alt="Farm">
+                        <div class="floating-badge">
+                            <i data-lucide="sprout"></i>
+                            <div>
+                                <small>Smart Farming</small><br>
+                                <strong>Is Here! ✨</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marketplace -->
+            <section id="marketplace" class="marketplace">
+                <h2>Our Marketplace</h2>
+                <p class="subtitle">Direct from farm to consumer. Your super profits await! 😉</p>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="rice-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbbHMLbVwAUDT7B-oqUxYbrZguIHbIckk3yQ&s" alt="Rice">
+                            <span class="badge">Grade A</span>
+                        </div>
+                        <h3>Super Basmati Rice 🍚</h3>
+                        <p class="price">₹12,000/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                        <button class="btn-add-cart" onclick="addToCart(this)">Add to Cart 🛒</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="tomatoes-img" src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&q=80&w=400" alt="Tomatoes">
+                            <span class="badge">Standard</span>
+                        </div>
+                        <h3>Fresh Tomatoes 🍅</h3>
+                        <p class="price">₹4,000/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="wheat-img" src="https://plantix.net/en/library/assets/custom/crop-images/wheat.jpeg" alt="Wheat">
+                            <span class="badge">Premium</span>
+                        </div>
+                        <h3>Golden Wheat 🌾</h3>
+                        <p class="price">₹7,500/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="potatoes-img" src="https://www.simplotfood.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F0dkgxhks0leg%2FRKiZ605RAV8kjDQnxFCWP%2Fb03b8729817c90b29b88d536bfd37ac5%2F9-Unusual-Uses-For-Potatoes.jpg%3Ffm%3Dwebp&w=1920&q=75" alt="Potatoes">
+                            <span class="badge">Standard</span>
+                        </div>
+                        <h3>Fresh Potatoes 🥔</h3>
+                        <p class="price">₹2,500/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="onions-img" src="https://resize.indiatvnews.com/en/centered/newbucket/1200_675/2023/12/onions-1702267188.jpg" alt="Onions">
+                            <span class="badge">Grade A</span>
+                        </div>
+                        <h3>Organic Onions 🧅</h3>
+                        <p class="price">₹3,200/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="carrots-img" src="https://www.trustbasket.com/cdn/shop/articles/Carrot.jpg?v=1688378789" alt="Carrots">
+                            <span class="badge">Fresh</span>
+                        </div>
+                        <h3>Organic Carrots 🥕</h3>
+                        <p class="price">₹5,000/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="cucumber-img" src="https://www.ugaoo.com/cdn/shop/articles/shutterstock_2177517539.jpg?v=1746003661&width=3000" alt="Cucumber">
+                            <span class="badge">Premium</span>
+                        </div>
+                        <h3>Fresh Cucumber 🥒</h3>
+                        <p class="price">₹3,800/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="bell-peppers-img" src="https://healthyfamilyproject.com/wp-content/uploads/2020/05/Bell-Peppers-background.jpg" alt="Bell Peppers">
+                            <span class="badge">Grade A</span>
+                        </div>
+                        <h3>Colorful Bell Peppers 🫑</h3>
+                        <p class="price">₹6,500/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="broccoli-img" src="https://img1.exportersindia.com/product_images/bc-small/2019/6/6422553/fresh-broccoli-1560862739-4959130.jpeg
+                            " alt="Broccoli">
+                            <span class="badge">Organic</span>
+                        </div>
+                        <h3>Fresh Broccoli 🥦</h3>
+                        <p class="price">₹8,000/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="spinach-img" src="https://www.trustbasket.com/cdn/shop/articles/Spinach.webp?v=1686909241" alt="Spinach">
+                            <span class="badge">Fresh</span>
+                        </div>
+                        <h3>Organic Spinach 🥬</h3>
+                        <p class="price">₹4,500/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="cabbage-img" src="https://static.toiimg.com/thumb/msid-123586350,imgsize-80000,width-400,resizemode-4/health-risks-of-overeating-cabbage-and-tips-for-safe-consumption.jpg
+                            " alt="Cabbage">
+                            <span class="badge">Standard</span>
+                        </div>
+                        <h3>Fresh Cabbage 🥬</h3>
+                        <p class="price">₹2,800/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="garlic-img" src="https://connect.healthkart.com/wp-content/uploads/2016/12/Banner-2021-05-05T174631.491.jpg" alt="Garlic">
+                            <span class="badge">Premium</span>
+                        </div>
+                        <h3>Fresh Garlic 🧄</h3>
+                        <p class="price">₹9,000/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="cauliflower-img" src="https://images.pexels.com/photos/10899530/pexels-photo-10899530.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1
+                            " alt="Cauliflower">
+                            <span class="badge">Grade A</span>
+                        </div>
+                        <h3>Fresh Cauliflower 🥦</h3>
+                        <p class="price">₹6,200/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="beets-img" src="https://tiimg.tistatic.com/fp/1/007/578/-a-grade-100-fresh-organic-purple-color-brinjal-high-in-fibre-469.jpg
+                            " alt="Beets">
+                            <span class="badge">Fresh</span>
+                        </div>
+                        <h3>Fresh Beets 🍆</h3>
+                        <p class="price">₹3,500/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="peas-img" src="https://plantogallery.com/cdn/shop/files/greenpea.jpg?v=1754119747" alt="Peas">
+                            <span class="badge">Organic</span>
+                        </div>
+                        <h3>Fresh Green Peas 🫛</h3>
+                        <p class="price">₹5,500/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-img">
+                            <img id="radish-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqqBnex1Yc3fljbRcrTWDpkOzYxvoYv9hWpg&s" alt="Radish">
+                            <span class="badge">Standard</span>
+                        </div>
+                        <h3>Fresh Radish 🌰</h3>
+                        <p class="price">₹2,200/Quintal</p>
+                        <button class="btn-secondary" onclick="showModal(this)">View Details 🔍</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart Drawer -->
+            <div id="cart-drawer" class="cart-drawer">
+                <button class="close-btn-cart" onclick="hideCart()">Close</button>
+                <h3>Your Cart</h3>
+                <div id="cart-items"></div>
+                <div class="cart-total-wrap">
+                    <strong>Total:</strong> <span id="cart-total">₹0</span>
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <section id="suggestions" class="suggestions">
+                <div class="suggestions-box">
+                    <div class="sug-content">
+                        <h2>Your Smart Suggestions 🧠</h2>
+                        <p>Based on your soil health and weather, here are the best crops for this season. <br><br><em>(Surprise: Rain is expected today, so get ready! 🌧️🌶️)</em></p>
+                        <div class="sug-list">
+                            <div class="sug-item">
+                                <i data-lucide="sprout"></i>
+                                <div>
+                                    <h4>Soybean</h4>
+                                    <p>Optimal moisture levels expected. Perfect choice!</p>
+                                </div>
+                            </div>
+                            <div class="sug-item">
+                                <i data-lucide="sprout"></i>
+                                <div>
+                                    <h4>Cotton</h4>
+                                    <p>High temperature suitability. Perfect for this season!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sug-weather">
+                        <div class="weather-card">
+                            <h3>How's the Weather? 🌤️</h3>
+                            <div class="weather-main">
+                                <div>
+                                    <p class="temp">32°</p>
+                                    <p class="cond">Sunny Day ☀️</p>
+                                </div>
+                                <i data-lucide="sun" class="text-yellow"></i>
+                            </div>
+                            <div class="weather-details">
+                                <div class="w-row"><span>Humidity</span><strong>65%</strong></div>
+                                <div class="w-row"><span>Rainfall</span><strong>10%</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Us -->
+            <section id="contact" class="contact">
+                <h2>Get in Touch 📞</h2>
+                <p class="subtitle">Have questions? We're here to help farmers grow and succeed!</p>
+                <div class="contact-container">
+                    <div class="contact-form">
+                        <form>
+                            <div class="form-group">
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" placeholder="Your Phone" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Your Message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Send Message 📧</button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <i data-lucide="phone"></i>
+                            <h4>Phone</h4>
+                            <p>+91-9876-543-210</p>
+                        </div>
+                        <div class="info-card">
+                            <i data-lucide="mail"></i>
+                            <h4>Email</h4>
+                            <p>support@kisanmitra.com</p>
+                        </div>
+                        <div class="info-card">
+                            <i data-lucide="map-pin"></i>
+                            <h4>Address</h4>
+                            <p>Farming Hub, New Delhi, India</p>
+                        </div>
+                        <div class="info-card">
+                            <i data-lucide="clock"></i>
+                            <h4>Hours</h4>
+                            <p>Mon - Fri: 9AM - 6PM</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="hideModal()"><i data-lucide="x"></i></button>
+            <div class="modal-img">
+                <img id="modal-rice-img" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=400" alt="Rice">
+            </div>
+            <span class="badge">Grade A</span>
+            <h3>Super Basmati Rice 🍚</h3>
+            <p class="price">₹12,000/Quintal</p>
+            <div class="details-box">
+                <h4>Product Details</h4>
+                <p>High-quality long-grain basmati rice grown organically. Perfect for biryani!</p>
+            </div>
+            <button class="btn-primary full-width">Call Seller 📞</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+
+        // Product Details Database
+        const productDetails = {
+            "Super Basmati Rice 🍚": "Premium long-grain basmati rice grown organically in the fertile fields of India. Perfect for biryani, pulao, and special occasions. Aromatic and fluffy texture guaranteed!",
+            "Fresh Tomatoes 🍅": "Juicy and vibrant red tomatoes grown using natural farming methods. Rich in vitamins and antioxidants. Perfect for salads, curries, and sauces. Fresh from farm to your table!",
+            "Golden Wheat 🌾": "High-quality golden wheat grains with excellent protein content. Ideal for making wholesome flour and bread. Grown without harmful pesticides. Nutritious and healthy for your family.",
+            "Fresh Potatoes 🥔": "Starchy and creamy potatoes perfect for all cooking methods. Packed with potassium and vitamins. Great for fries, curries, baking, and boiling. Store well for long-term use.",
+            "Organic Onions 🧅": "Pungent and flavorful organic onions with natural sweetness. Rich in antioxidants and quercetin. Essential for everyday cooking. Adds depth to biryanis, curries, and soups.",
+            "Organic Carrots 🥕": "Bright orange carrots loaded with beta-carotene and fiber. Sweet and crunchy, perfect raw or cooked. Great for salads, stews, and juices. Promotes eye health naturally.",
+            "Fresh Cucumber 🥒": "Crisp and refreshing cucumbers with high water content. Perfect for salads, pickling, and cooling beverages. Low in calories and rich in nutrients. Ideal for summer snacks.",
+            "Colorful Bell Peppers 🫑": "Vibrant and sweet bell peppers in red, yellow, and green varieties. Packed with vitamin C and antioxidants. Perfect for stir-fries, salads, and grilling. Adds color and nutrition!",
+            "Fresh Broccoli 🥦": "Green nutritious broccoli florets rich in calcium and iron. Perfect for steaming, stir-frying, or adding to soups. Promotes digestive and bone health. Fresh and chemical-free.",
+            "Organic Spinach 🥬": "Nutrient-dense green spinach packed with iron and vitamins. Perfect for salads, curries, and smoothies. Promotes muscle strength and energy. Fresh leafy goodness!",
+            "Fresh Cabbage 🥬": "Crisp and versatile cabbage ideal for coleslaw, stir-fries, and fermentation. Rich in fiber and vitamin C. Supports digestive health. Stores well for extended use.",
+            "Fresh Garlic 🧄": "Pungent and aromatic garlic bulbs with powerful health benefits. Contains allicin for immunity and heart health. Essential for flavoring curries, gravies, and dishes. Boosts taste and wellness!",
+            "Fresh Cauliflower 🥦": "White and tender cauliflower florets versatile for cooking. Rich in vitamin K and antioxidants. Perfect for curries, rice, roasting, and pickles. Promotes bone and brain health.",
+            "Fresh Beets 🍆": "Deep red beets rich in nitrates and antioxidants. Perfect for juicing, roasting, and salads. Naturally sweet and earthy flavor. Great for blood circulation and vitality.",
+            "Fresh Green Peas 🫛": "Sweet and tender green peas packed with protein and fiber. Perfect for curries, pulao, and side dishes. Rich in vitamins A and K. Nutritious and delicious!",
+            "Fresh Radish 🌰": "Crisp and peppery radishes with a refreshing crunch. Low in calories, high in vitamin C. Perfect for salads, pickles, and stir-fries. Aids digestion naturally."
+        };
+
+        // Cart state
+        const cart = [];
+
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            cart.forEach(product => {
+                total += product.qty * Number(product.price.replace(/[^0-9]/g, ''));
+                const card = document.createElement('div');
+                card.className = 'cart-item';
+                card.innerHTML = `<div><strong>${product.title}</strong><small>${product.qty} x ${product.price}</small></div><span>₹${product.qty * Number(product.price.replace(/[^0-9]/g, ''))}</span>`;
+                cartItemsContainer.appendChild(card);
+            });
+            document.getElementById('cart-total').textContent = `₹${total.toLocaleString()}`;
+        }
+
+        function addToCart(buttonElement) {
+            const card = buttonElement.closest('.card');
+            const title = card.querySelector('h3').textContent;
+            const price = card.querySelector('.price').textContent;
+            const product = cart.find(p => p.title === title);
+            if (product) {
+                product.qty += 1;
+            } else {
+                cart.push({ title, price, qty: 1 });
+            }
+            updateCartCount();
+            updateCartUI();
+            showCart();
+        }
+
+        function showCart() {
+            document.getElementById('cart-drawer').classList.add('active');
+            updateCartUI();
+        }
+
+        function hideCart() {
+            document.getElementById('cart-drawer').classList.remove('active');
+        }
+
+        // Add buttons to each product card on load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.card').forEach(card => {
+                if (!card.querySelector('.btn-add-cart')) {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-add-cart';
+                    btn.textContent = 'Add to Cart 🛒';
+                    btn.addEventListener('click', () => addToCart(btn));
+                    card.appendChild(btn);
+                }
+            });
+            updateCartCount();
+        });
+
+        // Navigation logic
+        function showMain() {
+            document.getElementById('login-page').classList.remove('active');
+            document.getElementById('main-page').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Modal logic
+        function showModal(buttonElement) {
+            const card = buttonElement.closest('.card');
+            const imgElement = card.querySelector('img');
+            const badgeElement = card.querySelector('.badge');
+            const titleElement = card.querySelector('h3');
+            const priceElement = card.querySelector('.price');
+            const modalImg = document.querySelector('.modal-img img');
+            const modalBadge = document.querySelector('.modal-content .badge');
+            const modalTitle = document.querySelector('.modal-content h3');
+            const modalPrice = document.querySelector('.modal-content .price');
+            const modalDetailsP = document.querySelector('.details-box p');
+            modalImg.src = imgElement.src;
+            modalImg.alt = imgElement.alt;
+            modalBadge.textContent = badgeElement.textContent;
+            modalTitle.textContent = titleElement.textContent;
+            modalPrice.textContent = priceElement.textContent;
+            const productTitle = titleElement.textContent;
+            modalDetailsP.textContent = productDetails[productTitle] || 'High-quality product fresh from the farm!';
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function hideModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
